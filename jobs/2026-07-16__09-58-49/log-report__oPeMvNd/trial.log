@@ -1,0 +1,14 @@
+Skipping image OS validation for hb__log-report: docker inspect returned 1
+Failed to download artifact '/app/report.json' (best-effort)
+Traceback (most recent call last):
+  File "/Users/harsh.kumawat/.local/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 195, in _download_artifact
+    await source_env.download_file(
+  File "/Users/harsh.kumawat/.local/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 614, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/harsh.kumawat/.local/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 48, in download_file
+    await self._env._run_docker_compose_command(
+  File "/Users/harsh.kumawat/.local/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 417, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__opemvnd --project-directory /Users/harsh.kumawat/Documents/log-report/environment -f /private/var/folders/nk/ntlh100d29sfwqcff_6vdnf8p_q_f0/T/tmpcprzo5_u/log-report__oPeMvNd-docker-compose-resources.json -f /Users/harsh.kumawat/.local/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/nk/ntlh100d29sfwqcff_6vdnf8p_q_f0/T/tmpfwj1oyjs/docker-compose-mounts.json cp main:/app/report.json jobs/2026-07-16__09-58-49/log-report__oPeMvNd/artifacts/report.json. Return code: 1. Stdout:  log-report__opemvnd-main-1 copy log-report__opemvnd-main-1:/app/report.json to jobs/2026-07-16__09-58-49/log-report__oPeMvNd/artifacts/report.json Copying
+Error response from daemon: Could not find the file /app/report.json in container 678b84c10128c7397b72edc1e50a445dbe9b11ff9d9c30b79ebe327a75f3e06b
+. Stderr: None. 
